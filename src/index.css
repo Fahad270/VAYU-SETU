@@ -1,0 +1,277 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary-50: #f0fdf4;
+  --color-primary-100: #dcfce7;
+  --color-primary-200: #bbf7d0;
+  --color-primary-300: #86efac;
+  --color-primary-400: #4ade80;
+  --color-primary-500: #22c55e;
+  --color-primary-600: #16a34a;
+  --color-primary-700: #15803d;
+  --color-primary-800: #166534;
+  --color-primary-900: #14532d;
+  
+  --color-teal-50: #f0fdfa;
+  --color-teal-100: #ccfbf1;
+  --color-teal-200: #99f6e4;
+  --color-teal-300: #5eead4;
+  --color-teal-400: #2dd4bf;
+  --color-teal-500: #14b8a6;
+  --color-teal-600: #0d9488;
+  --color-teal-700: #0f766e;
+  --color-teal-800: #115e59;
+  --color-teal-900: #134e4a;
+  
+  --color-navy-50: #f8fafc;
+  --color-navy-100: #f1f5f9;
+  --color-navy-200: #e2e8f0;
+  --color-navy-300: #cbd5e1;
+  --color-navy-400: #94a3b8;
+  --color-navy-500: #64748b;
+  --color-navy-600: #475569;
+  --color-navy-700: #334155;
+  --color-navy-800: #1e293b;
+  --color-navy-900: #0f172a;
+  
+  --color-aqi-good: #22c55e;
+  --color-aqi-moderate: #eab308;
+  --color-aqi-unhealthy-sensitive: #f97316;
+  --color-aqi-unhealthy: #ef4444;
+  --color-aqi-very-unhealthy: #a855f7;
+  --color-aqi-hazardous: #7f1d1d;
+  
+  --font-family-sans: 'Inter', system-ui, sans-serif;
+  
+  --shadow-card: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+  --shadow-card-hover: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background-color: var(--color-slate-50);
+    color: var(--color-navy-900);
+    -webkit-font-smoothing: antialiased;
+    font-family: var(--font-family-sans);
+  }
+  * {
+    border-color: var(--color-gray-200);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-primary-500);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background-color: var(--color-primary-100);
+    color: var(--color-primary-900);
+  }
+  input[type='range'] {
+    accent-color: var(--color-primary-600);
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center px-4 py-2 text-sm font-medium text-white bg-primary-600 rounded-lg hover:bg-primary-700 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center px-4 py-2 text-sm font-medium text-navy-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 transition-colors duration-200;
+  }
+  .btn-danger {
+    @apply inline-flex items-center justify-center px-4 py-2 text-sm font-medium text-white bg-red-600 rounded-lg hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 transition-colors duration-200;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center px-4 py-2 text-sm font-medium text-navy-600 hover:bg-gray-100 rounded-lg transition-colors duration-200;
+  }
+  .card {
+    @apply bg-white rounded-xl border border-gray-200 shadow-card overflow-hidden;
+  }
+  .card-hover {
+    @apply hover:shadow-card-hover transition-shadow duration-200;
+  }
+  .input-field {
+    @apply w-full px-3 py-2 text-sm border border-gray-300 rounded-lg bg-white placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all duration-200;
+  }
+  .label {
+    @apply block text-sm font-medium text-navy-700 mb-1;
+  }
+  .badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+  .badge-good {
+    @apply bg-green-100 text-green-800;
+  }
+  .badge-moderate {
+    @apply bg-yellow-100 text-yellow-800;
+  }
+  .badge-unhealthy-sensitive {
+    @apply bg-orange-100 text-orange-800;
+  }
+  .badge-unhealthy {
+    @apply bg-red-100 text-red-800;
+  }
+  .badge-very-unhealthy {
+    @apply bg-purple-100 text-purple-800;
+  }
+  .badge-hazardous {
+    @apply bg-red-900 text-red-100;
+  }
+  .badge-pending {
+    @apply bg-yellow-100 text-yellow-800;
+  }
+  .badge-in-progress {
+    @apply bg-blue-100 text-blue-800;
+  }
+  .badge-completed {
+    @apply bg-green-100 text-green-800;
+  }
+  .badge-online {
+    @apply bg-green-100 text-green-800;
+  }
+  .badge-offline {
+    @apply bg-red-100 text-red-800;
+  }
+  .badge-warning {
+    @apply bg-yellow-100 text-yellow-800;
+  }
+  .badge-verified {
+    @apply bg-green-100 text-green-800;
+  }
+  .badge-rejected {
+    @apply bg-red-100 text-red-800;
+  }
+  .badge-flagged {
+    @apply bg-orange-100 text-orange-800;
+  }
+  .page-container {
+    @apply min-h-screen bg-gray-50;
+  }
+  .page-header {
+    @apply bg-white border-b border-gray-200 sticky top-0 z-40;
+  }
+  .sidebar {
+    @apply w-64 bg-white border-r border-gray-200 h-screen fixed left-0 top-0 z-50 overflow-y-auto;
+  }
+  .main-content {
+    @apply ml-64 min-h-screen;
+  }
+  @media (max-width: 1024px) {
+    .sidebar {
+      @apply fixed left-0 top-0 h-screen w-64 transform -translate-x-full transition-transform duration-300 z-50;
+    }
+    .sidebar.open {
+      @apply translate-x-0;
+    }
+    .main-content {
+      @apply ml-0;
+    }
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-gray-300) transparent;
+  }
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background-color: var(--color-gray-300);
+    border-radius: 3px;
+  }
+}
+
+/* Leaflet map styles */
+.leaflet-container {
+  @apply rounded-xl;
+  font-family: var(--font-family-sans);
+  background: #dbeafe;
+}
+
+.leaflet-control-attribution {
+  font-size: 9px !important;
+  opacity: 0.8;
+}
+
+.leaflet-bar a {
+  color: #334155 !important;
+}
+
+.vayusetu-marker {
+  cursor: pointer;
+}
+
+/* Demo chip used across dense dashboards */
+.demo-chip {
+  @apply inline-flex items-center gap-1 rounded-full border border-amber-200 bg-amber-50 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-amber-800;
+}
+
+.leaflet-popup-content-wrapper {
+  @apply rounded-lg shadow-lg;
+}
+
+.leaflet-popup-content {
+  @apply p-2 m-0;
+  font-family: var(--font-family-sans);
+}
+
+.leaflet-popup-tip {
+  @apply bg-white;
+}
+
+/* Custom scrollbar for webkit */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-gray-100;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-gray-300 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-gray-400;
+}
+
+/* Recharts tooltip customization */
+.recharts-tooltip-wrapper {
+  @apply bg-white border border-gray-200 rounded-lg shadow-lg p-3;
+}
+
+.recharts-default-tooltip {
+  @apply bg-transparent border-none p-0 shadow-none;
+}
+
+/* Animation classes */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.3s ease-out forwards;
+}
+
+@keyframes pulse-soft {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+.animate-pulse-soft {
+  animation: pulse-soft 2s ease-in-out infinite;
+}
